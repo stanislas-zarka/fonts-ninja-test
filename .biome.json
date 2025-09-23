@@ -1,0 +1,22 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+	"files": {
+		"includes": ["**", "!dist", "!**/*.controller.ts", "!**/*.usecase.ts"]
+	},
+	"formatter": {
+		"enabled": true,
+		"formatWithErrors": true,
+		"indentStyle": "space",
+		"indentWidth": 2
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single"
+		},
+		"unsafeParameterDecoratorsEnabled": true
+	},
+	"linter": {
+		"enabled": true,
+		"includes": ["src/**/*", "test/**/*"]
+	}
+}

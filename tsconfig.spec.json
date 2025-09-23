@@ -1,0 +1,12 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"module": "ESNext",
+		"types": ["jest", "node"],
+		"esModuleInterop": true,
+		"allowJs": true,
+		"noEmit": true,
+		"sourceMap": true
+	},
+	"include": ["src/**/*.spec.ts", "src/**/*.test.ts", "test/**/*.ts"]
+}

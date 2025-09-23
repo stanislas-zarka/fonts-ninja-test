@@ -1,0 +1,84 @@
+openapi: 3.0.0
+info:
+  title: News Scraper API
+  version: 1.0.0
+  description: API documentation for News Scraper
+servers:
+  - url: http://localhost:3000
+paths:
+  /scrape:
+    post:
+      summary: Trigger scraping and store articles
+      responses:
+        '200':
+          description: Scraping triggered and articles stored
+  /articles:
+    get:
+      summary: Paginated list of all articles
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          required: false
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          required: false
+          description: Number of articles per page
+      responses:
+        '200':
+          description: A paginated list of articles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Article'
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  limit:
+                    type: integer
+  /articles/recent:
+    get:
+      summary: Articles from the last N days
+      parameters:
+        - in: query
+          name: days
+          schema:
+            type: integer
+            default: 7
+          required: false
+          description: Number of days to look back
+      responses:
+        '200':
+          description: Recent articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Article'
+components:
+  schemas:
+    Article:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        url:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+        summary:
+          type: string

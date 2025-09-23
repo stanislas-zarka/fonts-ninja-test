@@ -1,0 +1,60 @@
+{
+	"info": {
+		"name": "News Scraper",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Trigger Scraping",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:3000/scrape",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["scrape"]
+				}
+			}
+		},
+		{
+			"name": "Get All Articles (Paginated)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/articles?page=1&limit=10",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["articles"],
+					"query": [
+						{ "key": "page", "value": "1" },
+						{ "key": "limit", "value": "10" }
+					]
+				}
+			}
+		},
+		{
+			"name": "Get Recent Articles",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/articles/recent?days=7",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["articles", "recent"],
+					"query": [{ "key": "days", "value": "7" }]
+				}
+			}
+		}
+	]
+}
